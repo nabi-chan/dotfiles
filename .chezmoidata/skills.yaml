@@ -25,6 +25,10 @@ skill_sources:
     skills: [korean-law]
     agents: [claude-code, universal]
 
+  - source: vercel-labs/agent-desktop
+    skills: [agent-desktop]
+    agents: [claude-code, universal]
+
   - source: obra/superpowers
     skills: ["*"]
     agents: [universal]

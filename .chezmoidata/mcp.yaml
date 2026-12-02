@@ -12,6 +12,10 @@ mcp_servers:
   korean-law:
     command: korean-law-mcp
     args: []
+  # 접근성 트리 기반 computer use. 권한은 실행하는 앱(터미널/Orca)의 손쉬운 사용 허용을 따름
+  agent-desktop:
+    command: agent-desktop
+    args: [mcp]
 
 codex_mcp_servers:
   context7:

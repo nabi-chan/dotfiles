@@ -46,7 +46,7 @@ ripgrep = "latest"
 
 # MCP
 "npm:@bytebase/dbhub" = "latest"
-"npm:computer-use-mcp" = "latest"
+"npm:agent-desktop" = "latest"
 "npm:chrome-devtools-mcp" = "latest"
 "npm:rea-agents" = "latest"
 "npm:korean-law-mcp" = "latest"
