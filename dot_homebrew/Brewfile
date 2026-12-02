@@ -55,6 +55,7 @@ cask "steam"
 cask "tailscale-app"
 cask "utm"
 cask "visual-studio-code"
+cask "windows-app"
 cask "xcodes-app"
 cask "yubico-authenticator"
 
@@ -73,7 +74,6 @@ mas "Pages", id: 361309726
 mas "Refined GitHub", id: 1519867270
 mas "RunCatNeo", id: 6757801838
 mas "Structured", id: 1499198946
-mas "Windows App", id: 1295203466
 mas "반디집", id: 1265704574
 mas "유니콘", id: 1231935892
 mas "카카오톡", id: 869223134
