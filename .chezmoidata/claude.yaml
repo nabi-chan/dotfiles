@@ -28,7 +28,6 @@ claude_settings:
         source: github
         repo: phuryn/pm-skills
   language: 한국어
-  fastMode: false
   effortLevel: xhigh
   ultracode: false
   askUserQuestionTimeout: 10m
@@ -36,7 +35,7 @@ claude_settings:
   tui: fullscreen
   skipDangerousModePermissionPrompt: true
   skipWorkflowUsageWarning: true
-  theme: auto
+  theme: "custom:orca"
   editorMode: normal
   teammateMode: auto
   remoteControlAtStartup: true
