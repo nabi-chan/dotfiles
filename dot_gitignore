@@ -13,3 +13,5 @@
 .codegraph/
 .playwright-mcp/
 .orca*/
+
+**/.claude/settings.local.json
