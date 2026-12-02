@@ -10,6 +10,39 @@ opencode_settings:
         modelsDiscovery:
           enabled: true
           modelInfoFormat: lmstudio
+  # v2 스키마(providers/package/settings). 키는 ~/.zshrc.local의 EXAONE_API_KEY에서 읽음
+  # 참고: https://docs.exaone.ai/ko/docs/agent-start
+  providers:
+    exaone:
+      name: EXAONE
+      env: [EXAONE_API_KEY]
+      package: "@opencode/ai/providers/openai-compatible"
+      settings:
+        baseURL: https://api.exaone.ai/v1
+        apiKey: "{env:EXAONE_API_KEY}"
+      models:
+        k-exaone_v2.5:
+          name: K-EXAONE 2.5
+          capabilities:
+            tools: true
+            input: [text]
+            output: [text]
+            temperature: true
+            reasoning:
+              supported: true
+          # 입력 + max_tokens(추론 포함) <= 524,288. output은 공식 상한이 없어 직접 정한 값
+          limit:
+            context: 524288
+            output: 200000
+          compatibility:
+            reasoningField: reasoning_content
+          # reasoning_effort는 엔드포인트 기본값(max). 나머지는 공식 권장값이고 preserve_thinking은 에이전트 멀티턴용 권장 옵션
+          body:
+            reasoning_effort: max
+            temperature: 1.0
+            top_p: 0.95
+            chat_template_kwargs:
+              preserve_thinking: true
 
 # plugin 배열에 없을 때만 추가. Orca가 넣는 file:// 플러그인 등 나머지 항목은 유지
 opencode_plugins:
