@@ -56,6 +56,7 @@ Run in name order after files are applied. Each re-runs only when its rendered c
 | Agent persona/rules (all tools) | `dot_config/agent/AGENTS.md` | Single source for Claude Code, Codex, OpenCode, and Antigravity; all four tool paths (Antigravity: `~/.gemini/config/AGENTS.md`) are symlinks to it. Do not repurpose as repo docs. |
 | Agent skills | `.chezmoidata/skills.yaml` | External skill deps installed with `--agent universal` into `~/.agents/skills` (read directly by Codex, OpenCode, Cursor, Gemini CLI, etc.; OpenCode also reads `~/.claude/skills`); `claude-code` is added only to get `~/.claude/skills` symlinks. Skills shipped as Claude plugins omit `claude-code` from `agents` and are enabled in `.chezmoidata/claude.yaml` instead. |
 | Repo-local skills | `.agents/skills/`, `skills-lock.json` | Project-scope `pnpm dlx skills add` (e.g. `better-chezmoi`) plus hand-written `brewfile-backup` (not in the lock); `.claude/skills/*` are symlinks. Restore with `pnpm dlx skills experimental_install`. |
+| Hand-written global skills | `dot_agents/skills/<name>/`, `dot_claude/skills/symlink_<name>` | Skills authored here (no upstream source, e.g. `project-template`) are applied to `~/.agents/skills/<name>`; Claude gets a relative symlink (`../../.agents/skills/<name>`) like the skills CLI makes. |
 | Private app configs | `dot_omlx/`, `dot_config/*private*` | Treat as sensitive even if tracked. `dot_omlx/modify_private_settings.json` embeds the managed keys inline; app-added keys (`usage`, `ui.dashboard_layout`, new defaults) stay app-owned. `model_settings.json` is a plain snapshot (refresh with `chezmoi re-add`). |
 | Fonts | `.system-fonts/` | Binary assets; avoid text search/line-count assumptions. |
 
@@ -66,7 +67,7 @@ Run in name order after files are applied. Each re-runs only when its rendered c
 - zsh templates use chezmoi Go-template ranges over `.environment`, `.paths`, `.aliases`, `.ghostty_aliases`, and `.zplug_plugins`.
 - No CI/test/lint pipeline; verify with `chezmoi diff`, `chezmoi execute-template`, `bash -n`/`zsh -n`, and targeted CLI runs.
 - Tool-side rule paths are chezmoi `symlink_*` sources; edit the real file under `dot_config/agent/` only.
-- Skills are not vendored. Add/remove them in `.chezmoidata/skills.yaml`; prefer a Claude plugin over linking the skill to `claude-code` when one exists.
+- Skills from other repos are not vendored. Add/remove them in `.chezmoidata/skills.yaml`; prefer a Claude plugin over linking the skill to `claude-code` when one exists. Only hand-written global skills with no upstream live in `dot_agents/skills/`.
 - App-owned configs that apps rewrite constantly (CodexBar, OrbStack, Docker `config.json`; Codex `config.toml`/`~/.claude.json`/OpenCode `opencode.jsonc`/Antigravity `mcp_config.json`/omlx `settings.json` only partially via modify-templates) are intentionally not managed.
 
 ## ANTI-PATTERNS (THIS PROJECT)
