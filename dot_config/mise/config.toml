@@ -54,3 +54,6 @@ ripgrep = "latest"
 # Ghostty
 starship = "latest"
 gcloud = "latest"
+"pipx:claude-swap" = "latest"
+firebase = "latest"
+pulumi = "latest"
