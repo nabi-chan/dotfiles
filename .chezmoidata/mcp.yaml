@@ -16,6 +16,9 @@ mcp_servers:
   agent-desktop:
     command: agent-desktop
     args: [mcp]
+  # 고양이집 포탈 원격 MCP(streamable HTTP). OAuth 보호라 각 도구에서 처음 쓸 때 로그인한다
+  cat-house-portal:
+    url: https://portal.cat-hou.se/mcp
 
 codex_mcp_servers:
   context7:

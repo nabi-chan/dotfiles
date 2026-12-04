@@ -13,7 +13,11 @@
 {{- $config = setValueAtPath "plugin" $plugins $config -}}
 {{- $mcp := dict -}}
 {{- range $name, $server := includeTemplate "mcp-servers.json" . | fromJson -}}
-{{-   $_ := set $mcp $name (dict "type" "local" "command" (prepend $server.args $server.command)) -}}
+{{-   if hasKey $server "url" -}}
+{{-     $_ := set $mcp $name (dict "type" "remote" "url" $server.url) -}}
+{{-   else -}}
+{{-     $_ := set $mcp $name (dict "type" "local" "command" (prepend $server.args $server.command)) -}}
+{{-   end -}}
 {{- end -}}
 {{- range $name, $server := .opencode_mcp_servers -}}
 {{-   $_ := set $mcp $name (dict "type" "remote" "url" $server.url) -}}

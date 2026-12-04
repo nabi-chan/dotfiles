@@ -5,7 +5,11 @@
 {{- end -}}
 {{- $servers := dict -}}
 {{- range $name, $server := includeTemplate "mcp-servers.json" . | fromJson -}}
-{{-   $_ := set $servers $name (merge (dict "type" "stdio" "env" dict) $server) -}}
+{{-   if hasKey $server "url" -}}
+{{-     $_ := set $servers $name (dict "type" "http" "url" $server.url) -}}
+{{-   else -}}
+{{-     $_ := set $servers $name (merge (dict "type" "stdio" "env" dict) $server) -}}
+{{-   end -}}
 {{- end -}}
 {{- $config = setValueAtPath "mcpServers" $servers $config -}}
 {{ toPrettyJson $config }}
