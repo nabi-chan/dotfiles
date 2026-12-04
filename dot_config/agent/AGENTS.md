@@ -52,6 +52,7 @@ Claude Code, Codex, OpenCode, Antigravity가 공유하는 단일 규칙 문서�
 ## 테스트와 검증
 
 - 사용자의 포커스를 빼앗지 않기. 브라우저 테스트는 headless로 돌리고, 창을 앞으로 가져오는 명령(`open -a Simulator`, 에뮬레이터 창 띄우기 등)과 GUI 자동화로 사용자 화면을 조작하지 않기
+- headless 브라우저(스크린숏, DOM 덤프, 렌더링 확인 등)는 Playwright가 설치한 Chromium(`npx playwright` 또는 `~/Library/Caches/ms-playwright`)으로 실행하기. `/Applications/Google Chrome.app`을 직접 띄우지 않기(실행할 때마다 약 800MB짜리 코드 서명 복사본이 남아 디스크를 채움)
 - 에뮬레이터·시뮬레이터는 프로젝트마다 정한 공용 기기 하나를 재사용하고, 한 번에 한 워커만 쓰기. 다른 프로젝트 기기는 건드리지 않고, 기기에서는 그 프로젝트 앱(테스트 APK 포함)의 설치·삭제만 하기. 바꾼 기기 설정(글꼴 크기, TalkBack 등)은 끝나면 되돌리기
 - 간헐 실패는 넘기지 말고, 재현 조건(부하, 첫 실행 등)을 찾아 원인을 고치기. 오류를 무시하게 만드는 설정은 쓰지 않기
 
