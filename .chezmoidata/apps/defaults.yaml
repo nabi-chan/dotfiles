@@ -1,0 +1,280 @@
+# data 값은 JSON 문자열로 적으면 -data 로 쓴다
+app_defaults:
+  # CleanShot X(Setapp)
+  com.getcleanshot.app-setapp:
+    # 주석 편집기에서 객체 복사 단축키(true = 지정 안 함으로 추정)
+    LAVAannotateCopyObject: true
+    # 주석 편집기에서 객체 복제 단축키(true = 지정 안 함으로 추정)
+    LAVAannotateDuplicateObject: true
+    # 주석 편집기에서 저장 단축키(true = 지정 안 함으로 추정)
+    LAVAannotateSave: true
+    # 스크롤 캡처 시작·중지 단축키(true = 지정 안 함으로 추정)
+    LAVAstartStopScrollingCapture: true
+    # 올인원 캡처 단축키 ⌘⇧5
+    LAVAtakeAllInOne: { data: '{"carbonModifiers":768,"carbonKey":23}' }
+    # 영역 캡처 단축키 ⌘⇧3
+    LAVAtakeArea: { data: '{"carbonKey":20,"carbonModifiers":768}' }
+    # 영역 캡처 후 클립보드 복사 단축키(true = 지정 안 함으로 추정)
+    LAVAtakeAreaCopy: true
+    # 전체 화면 캡처 단축키(true = 지정 안 함으로 추정)
+    LAVAtakeFullscreen: true
+    # 창 캡처 단축키 ⌘⇧4
+    LAVAtakeWindow: { data: '{"carbonModifiers":768,"carbonKey":21}' }
+    # 레티나 화면 캡처 파일 이름에 @2x 붙이기
+    add2xRetinaSuffix: true
+    # 사용 통계 전송
+    analyticsAllowed: false
+    # 캡처 후 뜨는 미리보기 팝업 자동 닫기
+    autoClosePopup: true
+    # 캡처할 때 데스크톱 아이콘 숨기기
+    captureWithoutDesktopIcons: true
+    # 화면 녹화 중 경과 시간 표시
+    displayRecordingTime: true
+    # GIF 녹화 초당 프레임 수
+    gifFPS: 30
+    # GIF 최대 크기(px로 추정)
+    gifMaxSize: 1200
+    # 녹화 중 마우스 클릭 강조
+    highlightClicks: true
+    # 녹화 중 모든 키 입력 표시(false면 단축키만으로 추정)
+    keyboardOverlayDisplayAll: false
+    # 녹화 중 키 입력 오버레이 스타일
+    keyboardOverlayStyle: 1
+    # 저장 파일 이름 형식(CleanShot-번호)
+    mediaNameTemplate: [CleanShot-, "%i"]
+    # 캡처 직후 오버레이 종류(추정)
+    overlayType: 3
+    # 미리보기 팝업 자동 닫힘 시간(초)
+    popupAutoCloseInterval: 60
+    # 미리보기 팝업 자동 닫기 방식(추정)
+    popupAutoCloseMode: 0
+    # 미리보기 팝업을 화면 왼쪽에 표시
+    popupOnLeftEdge: false
+    # 미리보기 팝업 크기
+    popupSize: 2
+    # 녹화할 때 컴퓨터 소리 녹음
+    recordComputerAudio: true
+    # 녹화 시작 전 카운트다운
+    showCountdown: false
+    # 녹화 중 키 입력 표시
+    showKeystrokes: true
+    # 메뉴바 아이콘 표시
+    showMenubarIcon: false
+    # 텍스트 인식(OCR) 결과에 줄바꿈 유지
+    textRecognitionKeepLineBreaks: true
+    # 창 캡처 배경을 투명하게
+    transparentWindowBackground: false
+
+  # PixelSnap(Setapp)
+  pl.maketheweb.pixelsnap2-setapp:
+    # 측정값 옆에 단위 표시
+    displayUnits: true
+    # 가로·세로 표시기 보이기
+    displayWidthHeightIndicators: false
+    # 비율 표시 형식
+    ratioFormat: 1
+    # 메뉴바 아이콘 표시
+    showMenubarIcon: false
+
+  # CodexBar
+  com.steipete.codexbar:
+    # 계정 위젯 사용
+    accountWidgetsEnabled: true
+    # 원격 에이전트 세션 표시
+    agentSessionsRemoteEnabled: false
+    # 저전력 모드에서 백그라운드 작업 방식
+    backgroundWorkLowPowerModePreference: automatic
+    # Codex 리셋 크레딧 만료 알림
+    codexResetCreditExpiryNotificationsEnabled: true
+    # 세션 한도가 리셋되면 색종이 효과
+    confettiOnSessionLimitResetsEnabled: true
+    # 주간 한도가 리셋되면 색종이 효과
+    confettiOnWeeklyLimitResetsEnabled: true
+    # 비용을 이전 기간과 비교해서 표시
+    costComparisonPeriodsEnabled: false
+    # 비용 요약 표시 방식
+    costSummaryDisplayStyle: both
+    # 로그인 인증 만료 알림
+    credentialExpiryNotificationsEnabled: true
+    # 메뉴에서 이메일 등 개인 정보 가리기
+    hidePersonalInfo: true
+    # CodexBar 자체 iCloud 동기화
+    iCloudSyncEnabled: true
+    # 사용 한도 리셋 알림
+    limitResetNotificationsEnabled: true
+    # 메뉴바 아이콘을 제공자 색으로 칠하기
+    menuBarColorByProvider: false
+    # 메뉴바 캐릭터 애니메이션 숨기기
+    menuBarHidesCritters: true
+    # 비활성 디스플레이 메뉴바에서 고대비 표시
+    menuBarHighContrastOnInactiveDisplays: false
+    # 메뉴바 표시 구성(아이콘 + 주간 사용률). 앱이 읽는 키 버전을 확인하지 못해서 현재 저장된 두 키에 같이 쓴다
+    menuBarLayout: { data: '{"lines":[[{"icon":{}},{"percent":{"window":"weekly"}}]]}' }
+    # 메뉴바 표시 구성(아이콘 + 주간 사용률)
+    menuBarLayoutV8: { data: '{"lines":[[{"icon":{}},{"percent":{"window":"weekly"}}]]}' }
+    # 메뉴바 사용률 옆에 기간 이름 표시
+    menuBarLayoutShowWindowLabels: false
+    # 메뉴바 표시 크기
+    menuBarLayoutSize: regular
+    # 사용률과 함께 제공자 아이콘 표시
+    menuBarShowsBrandIconWithPercent: true
+    # 여러 제공자 중 가장 높은 사용률만 표시
+    menuBarShowsHighestUsage: false
+    # 제공자 아이콘을 하나로 합치기
+    mergeIcons: false
+    # 여러 계정 메뉴 배치 방식
+    multiAccountMenuLayout: segmented
+    # OpenAI 웹 대시보드에서 사용량 읽기
+    openAIWebAccessEnabled: false
+    # 사용 속도(페이스) 표시
+    paceVisible: true
+    # 이 속도면 한도를 넘는다는 예측 알림
+    predictivePaceWarningNotificationsEnabled: true
+    # 비용 표시 통화
+    preferredCurrencyCode: KRW
+    # 제공자 변경 내역 링크 표시
+    providerChangelogLinksEnabled: true
+    # 제공자를 이름순으로 정렬
+    providersSortedAlphabetically: false
+    # 사용량 막대에 경고 지점 표시
+    quotaWarningMarkersVisible: true
+    # 사용량 경고 알림
+    quotaWarningNotificationsEnabled: true
+    # 사용량 경고를 화면 알림창으로 띄우기
+    quotaWarningOnScreenAlertEnabled: false
+    # 세션 한도 사용량 경고
+    quotaWarningSessionEnabled: true
+    # 사용량 경고 소리
+    quotaWarningSoundEnabled: true
+    # 주간 한도 사용량 경고
+    quotaWarningWeeklyEnabled: true
+    # 메뉴바 아이콘이 가끔 깜빡이는 효과
+    randomBlinkEnabled: true
+    # 메뉴를 열 때 모든 제공자 새로고침
+    refreshAllProvidersOnMenuOpen: true
+    # 사용량 갱신 주기(에이전트 활동에 맞춰 조절)
+    refreshFrequency: adaptiveAgentAware
+    # 리셋 시각을 남은 시간 대신 실제 시각으로 표시
+    resetTimesShowAbsolute: true
+    # 세션 한도 알림
+    sessionQuotaNotificationsEnabled: true
+    # 추가 크레딧과 초과 사용량 표시
+    showOptionalCreditsAndExtraUsage: true
+    # 제공자 서비스 상태 확인
+    statusChecksEnabled: true
+    # 제공자 전환기에 아이콘 표시
+    switcherShowsIcons: false
+    # 로그인 등에 쓰는 터미널 앱
+    terminalApp: rex
+    # 합친 아이콘이 따르는 제공자
+    unifiedIconSource: currentSelection
+    # 곧 리셋된다는 알림
+    upcomingResetNotificationsEnabled: true
+    # 사용량 막대를 남은 양 대신 쓴 양으로 표시
+    usageBarsShowUsed: false
+    # 사용량 막대의 근무일 눈금 모양
+    workdayTickAppearance: subtle
+
+  # RunCat
+  com.kyome.Neo.RunCat:
+    # 메뉴바에서 달리는 캐릭터
+    RUNNER_ID: cat
+    # 메뉴바에 시스템 지표 표시
+    SHOWS_METRICS_BAR: true
+    # 지표 갱신 주기(초)
+    UPDATE_INTERVAL: 3
+    # 메뉴바에 보일 지표(CPU·메모리·저장 공간 %)
+    METRICS_BAR_CONFIGURATION: { data: '{"showsMemory":true,"visibleCustomMetricsSourceIDs":[],"showsBattery":false,"showsCPU":true,"showsNetwork":false,"showsStorage":true,"cpuStyle":"percentage","storageStyle":"percentage","memoryStyle":"percentage"}' }
+    # 수집할 시스템 지표
+    SYSTEM_METRICS_CONFIGURATION: { data: '{"monitorsNetwork":true,"monitorsMemory":true,"monitorsStorage":true,"monitorsBattery":true}' }
+
+  # rex
+  com.superlogical.rex:
+    # 사이드바 활동 묶는 기준
+    Workspace.activityGrouping: "priority"
+    # 앱 아이콘을 Dock에만 표시
+    Workspace.appIconVisibility: "dockOnly"
+    # 화면 모드(다크)
+    Workspace.appearance: "dark"
+    # 커서 셰이더 효과
+    Workspace.cursorShadersEnabled: false
+    # 다크 모드 테마
+    Workspace.darkThemeID: "merino-dark"
+    # 떠 있는 작업 표시줄 위치
+    Workspace.floatingTaskbarCorner: "bottom-right"
+    # 마우스가 올라간 패널에 포커스
+    Workspace.focusFollowsMouse: true
+    # 인터페이스를 테마 색과 섞기
+    Workspace.interfaceStyle: "blendTheme"
+    # 라이트 모드 테마
+    Workspace.lightThemeID: "ivory-gallery"
+    # 패널 간격
+    Workspace.paneDensity: "comfortable"
+    # 패널 머리글을 마우스를 올렸을 때만 표시
+    Workspace.paneHeaderVisibility: "onHover"
+    # 셸 아이콘 테마
+    Workspace.shellIconTheme: "default"
+    # 활성 패널 테두리 표시
+    Workspace.showsActivePaneBorder: true
+    # 패널 머리글 항상 표시
+    Workspace.showsPaneHeaders: false
+    # 사이드바 접기
+    Workspace.sidebarCollapsed: false
+    # 사이드바 위치
+    Workspace.sidebarPosition: "left"
+    # 탭 막대 위치
+    Workspace.tabBarEdge: "top"
+    # 탭 아이콘 색을 칠할 탭
+    Workspace.tabIconColorMode: "activeTabs"
+    # 탭에 표시할 아이콘 수
+    Workspace.tabIconCount: 3
+    # 탭 아이콘 색조
+    Workspace.tabIconTintMode: "off"
+    # 탭 배치 방향
+    Workspace.tabStyle: "horizontal"
+    # 탭이 남는 너비를 채우기
+    Workspace.tabsFillAvailableSpace: false
+    # 터미널 복사 애니메이션
+    Workspace.terminalCopyAnimation: false
+    # 터미널에서 선택하면 바로 복사
+    Workspace.terminalCopyOnSelect: false
+    # 커서 깜빡임 간격(ms)
+    Workspace.terminalCursorBlinkIntervalMilliseconds: 500
+    # 커서 깜빡임 간격 직접 지정
+    Workspace.terminalCursorBlinkUsesCustomInterval: false
+    # 터미널 커서 모양
+    Workspace.terminalCursorStyle: "underline"
+    # 프로그램이 바꾸려 해도 커서 모양 유지
+    Workspace.terminalCursorStyleForced: false
+    # http 외 링크를 열 때 확인
+    Workspace.terminalCustomSchemeLinks: "ask"
+    # 터미널 글꼴
+    Workspace.terminalFontName: "JetBrainsMono Hangul Nerd Font"
+    # 터미널 글꼴 다듬기
+    Workspace.terminalFontSmoothing: true
+    # 터미널 여백 색을 배경색으로 채우기
+    Workspace.terminalPaddingColor: "extend"
+    # 터미널 좌우 여백(pt)
+    Workspace.terminalPaddingX: 16.0
+    # 터미널 상하 여백(pt)
+    Workspace.terminalPaddingY: 16.0
+    # 터미널 부드러운 스크롤
+    Workspace.terminalSmoothScrolling: true
+    # 터미널에 테마 색 팔레트 사용
+    Workspace.terminalUseThemePalette: true
+    # 터미널 색을 Display P3로 표시
+    Workspace.terminalUsesDisplayP3: true
+    # 도구 막대를 마우스를 올렸을 때만 표시
+    Workspace.toolbarBehavior: "onHover"
+    # 에이전트가 세션 이름 짓기
+    rex.agents.names-sessions: true
+    # 다른 기기에서 원격 제어 허용
+    rex.client.remoteControl: true
+    # rex 서버가 죽으면 자동 재시작
+    rex.server.automatic-restart-enabled: true
+    # 블록 플러그인 자동 다시 불러오기
+    rex.server.block-plugin-reload-enabled: false
+    # 앱에 포함된 서버로 실행
+    rex.server.run-mode: "bundled"
+    # Tailscale 네트워크로 서버 공개
+    rex.server.tailnet-enabled: true

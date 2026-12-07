@@ -1,0 +1,10 @@
+[tools]
+# Languages
+node = "26.14.0"
+java = "27.0.1.1+4"
+python = "3.15.2"
+
+# package manager
+bun = "1.4.5"
+yarn = "4.19.0"
+pnpm = "12.26.0"

@@ -1,0 +1,39 @@
+skills_cli_version: 1.10.1
+
+skill_sources:
+  # Anthropic 공식 스킬 중 뻔하지 않은 프런트엔드 디자인을 돕는 frontend-design 스킬
+  - source: anthropics/skills
+    skills:
+      - frontend-design
+
+  # App Store·Google Play 제출 전 심사 거절 사유를 점검하는 스킬
+  - source: mjmirza/app-store-compliance
+
+  # 앱 동작부터 네이티브 바이너리까지 리버스 엔지니어링하는 스킬
+  - source: morluto/rea
+
+  # 여러 플랫폼의 UI/UX 설계·구현을 돕는 디자인 스킬
+  - source: nextlevelbuilder/ui-ux-pro-max-skill
+
+  # 브레인스토밍·계획·TDD·디버깅 등 개발 방법론 스킬 프레임워크
+  - source: obra/superpowers
+
+  # 발견·전략·실행·출시·성장까지 다루는 PM 스킬 모음
+  - source: phuryn/pm-skills
+
+  # Orca 에서 에이전트 워커를 띄우고 다루는 스킬
+  - source: stablyai/orca
+
+  # 뻔한 AI 디자인을 피하는 고급 랜딩 페이지 디자인 스킬
+  - source: uxjoseph/supanova-design-skill
+
+  # AI 에이전트용 데스크톱 컴퓨터 사용(computer use) CLI 스킬
+  - source: vercel-labs/agent-desktop
+    skills:
+      - agent-desktop
+      - agent-desktop-macos
+
+  # skills CLI 로 필요한 스킬을 찾아 주는 find-skills 스킬
+  - source: vercel-labs/skills
+    skills:
+      - find-skills

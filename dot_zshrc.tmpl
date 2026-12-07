@@ -1,0 +1,36 @@
+source ~/.zshrc.local
+
+eval "$(starship init zsh)"
+source "$HOMEBREW_PREFIX/opt/zplug/init.zsh"
+
+zplug "plugins/gh", from:oh-my-zsh
+zplug "plugins/git", from:oh-my-zsh
+zplug "plugins/mise", from:oh-my-zsh
+zplug "plugins/dotenv", from:oh-my-zsh
+zplug "lib/completion", from:oh-my-zsh
+zplug "lib/directories", from:oh-my-zsh
+zplug "lib/key-bindings", from:oh-my-zsh
+zplug "zsh-users/zsh-autosuggestions"
+zplug "zsh-users/zsh-syntax-highlighting"
+zplug "zsh-users/zsh-history-substring-search"
+
+if ! zplug check --verbose; then
+  printf "Install? [y/N]: "
+  if read -q; then
+    echo; zplug install
+  fi
+fi
+
+zplug load
+
+# 플러그인 alias(oh-my-zsh git 의 gpv 등)보다 우선하도록 zplug load 뒤에 정의한다
+{{- range $key, $value := .shell_aliases }}
+alias {{ $key }}='{{ $value }}'
+{{- end }}
+
+# 에이전트 셸도 .zshrc 의 alias 를 가져가므로, 출력 형식이 다른 도구는 에이전트가 아닌 TTY 에서만 쓴다
+if [[ -t 1 && -z "$CLAUDECODE$CODEX_THREAD_ID$CODEX_SANDBOX$PI_CODING_AGENT$AI_AGENT" ]]; then
+{{- range $key, $value := .shell_tty_aliases }}
+  alias {{ $key }}='{{ $value }}'
+{{- end }}
+fi

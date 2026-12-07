@@ -1,0 +1,13 @@
+shell_aliases:
+  lg: lazygit
+  j: just
+  jg: just -g
+  gpc: gh pr create
+  gpv: gh pr view
+  gpm: gh pr merge && git pull --ff-only
+
+# 사람이 쓰는 터미널에서만 거는 alias
+shell_tty_aliases:
+  ls: eza
+  cat: bat --paging=never
+  dig: doggo

@@ -1,0 +1,13 @@
+# Mac OS
+.DS_Store
+
+# env
+.env
+
+# local files
+*.local
+*.local.*
+
+# agents works
+.orca*/
+**/.claude/settings.local.json

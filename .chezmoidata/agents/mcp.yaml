@@ -1,0 +1,8 @@
+mcp_servers:
+  # 고양이집 포탈 원격 MCP
+  cat-house-portal:
+    url: https://portal.cat-hou.se/mcp
+
+  # 법제처 국가법령정보 원격 MCP
+  law-mcp:
+    url: https://www.law.go.kr/lawmcp

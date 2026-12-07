@@ -1,0 +1,43 @@
+{{ if eq .chezmoi.os "darwin" -}}
+#!/bin/bash
+set -euo pipefail
+
+# 설치가 끝나면 목록에 없는 전역 스킬(직접 설치한 것 포함)은 모두 지운다.
+
+eval "$(/opt/homebrew/bin/brew shellenv)"
+eval "$(mise activate bash --shims)"
+
+skills() {
+  pnpm dlx skills@{{ .skills_cli_version }} "$@"
+}
+
+installed=$(mktemp)
+trap 'rm -f "$installed"' EXIT
+
+add_skills() {
+  skills add "$@" -g -y --json | jq -r '.[].name' >>"$installed"
+}
+
+{{ range .skill_sources -}}
+{{   $source := get . "source" -}}
+{{   with get . "path" -}}
+{{     $source = joinPath $.chezmoi.sourceDir . -}}
+# 로컬 스킬 해시: {{ output "sh" "-c" "cd \"$1\" && find . -type f -print0 | LC_ALL=C sort -z | xargs -0 shasum -a 256 | shasum -a 256 | cut -d' ' -f1" "sh" $source | trim }}
+{{   end -}}
+add_skills {{ $source | quote }} \
+  --skill {{ range (get . "skills" | default (list "*")) }}{{ . | quote }} {{ end }}
+{{ end }}
+stale=()
+while IFS= read -r name; do
+  stale+=("$name")
+done < <(
+  jq -r --rawfile keep "$installed" \
+    '($keep | split("\n")) as $k | .skills | keys[] | select(IN($k[]) | not)' \
+    "$HOME/.agents/.skill-lock.json"
+)
+
+if [ ${#stale[@]} -gt 0 ]; then
+  echo "목록에서 빠진 스킬을 지운다: ${stale[*]}"
+  skills remove -g -y "${stale[@]}"
+fi
+{{ end -}}

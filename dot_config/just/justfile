@@ -1,0 +1,19 @@
+#!/usr/bin/env just --justfile
+justfile := justfile()
+
+_list:
+  just --list --justfile {{justfile}}
+
+big-folder:
+  du -hs */ | sort -hr | head
+
+ip:
+  curl https://ipinfo.io/ | yq -P -oy .
+
+[macos]
+kill-ios-simulator:
+  sudo killall -9 com.apple.CoreSimulator.CoreSimulatorService
+
+[macos]
+flush-dns:
+  sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder

@@ -1,0 +1,23 @@
+{{- /* 도메인 → {키: 값} 맵을 defaults write 로 바꾼다. 도메인이 currentHost/ 로 시작하면 -currentHost 로 쓴다 */ -}}
+{{- range $domain, $keys := . }}
+{{- $cmd := "defaults write" }}
+{{- if hasPrefix "currentHost/" $domain }}
+{{-   $cmd = "defaults -currentHost write" }}
+{{-   $domain = trimPrefix "currentHost/" $domain }}
+{{- end }}
+{{- range $key, $value := $keys }}
+{{- if kindIs "bool" $value }}
+{{ $cmd }} {{ $domain | squote }} {{ $key | squote }} -bool {{ $value }}
+{{- else if kindIs "string" $value }}
+{{ $cmd }} {{ $domain | squote }} {{ $key | squote }} -string {{ $value | squote }}
+{{- else if kindIs "float64" $value }}
+{{ $cmd }} {{ $domain | squote }} {{ $key | squote }} -float {{ $value }}
+{{- else if kindIs "slice" $value }}
+{{ $cmd }} {{ $domain | squote }} {{ $key | squote }} -array{{ range $value }} {{ . | squote }}{{ end }}
+{{- else if kindIs "map" $value }}
+{{ $cmd }} {{ $domain | squote }} {{ $key | squote }} -data {{ printf "%x" $value.data }}
+{{- else }}
+{{ $cmd }} {{ $domain | squote }} {{ $key | squote }} -int {{ $value }}
+{{- end }}
+{{- end }}
+{{- end }}

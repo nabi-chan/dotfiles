@@ -1,0 +1,5 @@
+setapp_apps:
+  - name: CleanShot X
+    domain: com.getcleanshot.app-setapp
+  - name: PixelSnap
+    domain: pl.maketheweb.pixelsnap2-setapp

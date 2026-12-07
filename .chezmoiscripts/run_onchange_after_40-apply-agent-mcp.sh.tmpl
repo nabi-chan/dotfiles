@@ -1,0 +1,52 @@
+{{ if eq .chezmoi.os "darwin" -}}
+#!/bin/bash
+set -euo pipefail
+
+# 이미 같은 설정으로 등록된 서버는 건드리지 않아서 OAuth 로그인이 유지된다.
+# 설정이 다르면 지웠다가 다시 추가하고, yaml 에서 뺀 서버는 자동으로 지우지 않는다.
+# Codex 는 OAuth 를 쓰는 서버를 추가할 때 바로 로그인을 진행한다.
+
+eval "$(/opt/homebrew/bin/brew shellenv)"
+
+claude_current() {
+  jq -S -c --arg n "$1" \
+    '.mcpServers[$n] // empty | {args: (.args // []), command: (.command // ""), url: (.url // "")}' \
+    "$HOME/.claude.json" 2>/dev/null
+}
+
+codex_current() {
+  # 등록되지 않은 서버면 codex mcp get 이 실패하므로 빈 값으로 둔다
+  { codex mcp get "$1" --json 2>/dev/null || true; } |
+    jq -S -c '.transport | {args: (.args // []), command: (.command // ""), url: (.url // "")}'
+}
+
+apply_server() {
+  local name=$1 desired=$2
+  shift 2
+
+  if [ "$(claude_current "$name")" != "$desired" ]; then
+    claude mcp remove --scope user "$name" >/dev/null 2>&1 || true  # 처음 등록할 때는 지울 서버가 없음
+    if [ "$1" = "--url" ]; then
+      claude mcp add --scope user --transport http "$name" "$2"
+    else
+      claude mcp add --scope user "$name" "$@"
+    fi
+  fi
+
+  if [ "$(codex_current "$name")" != "$desired" ]; then
+    if codex mcp get "$name" >/dev/null 2>&1; then
+      codex mcp remove "$name"
+    fi
+    codex mcp add "$name" "$@"
+  fi
+}
+
+{{ range $name, $server := .mcp_servers -}}
+{{-   $desired := dict "args" (get $server "args" | default list) "command" (get $server "command") "url" (get $server "url") | toJson -}}
+{{-   if hasKey $server "url" }}
+apply_server {{ $name | quote }} {{ $desired | squote }} --url {{ $server.url | quote }}
+{{-   else }}
+apply_server {{ $name | quote }} {{ $desired | squote }} -- {{ $server.command | quote }}{{ range (get $server "args" | default list) }} {{ . | quote }}{{ end }}
+{{-   end }}
+{{- end }}
+{{ end -}}

@@ -1,0 +1,191 @@
+{{ if eq .chezmoi.os "darwin" -}}
+#!/bin/bash
+set -euo pipefail
+
+# 출처: https://shobhit.me/exclude.sh (폴더 목록은 X 의 @kenn 글). 검토한 사본을 옮겨 왔다.
+#
+# Spotlight 제외 목록과 Time Machine 고정 경로 제외는 시스템 설정이라 sudo 가 필요하다.
+# run_onchange 로 두면 sudo 를 못 얻어 건너뛴 실행도 끝난 것으로 기록되므로, 매번 돌되
+# 이미 적용돼 있으면 sudo 없이 끝낸다. Spotlight 목록은 root 만 읽을 수 있어서 성공한 목록의
+# 해시를 남겨 대신 비교한다. 그래서 시스템 설정에서 직접 지운 Spotlight 항목은 다시 넣지 않는다.
+# sudo 를 못 얻으면 apply 를 멈추지 않고 경고만 남긴다.
+#
+# 되돌리기(sudo 암호를 받으려면 stdin 이 터미널이어야 한다):
+#   bash <(chezmoi execute-template < <이 파일>) --undo
+# 목록에서 빼도 이미 넣은 제외는 지우지 않고, 되돌려도 목록에 남아 있으면 다음 apply 때 다시 넣는다.
+
+paths=(
+{{- range .macos_index_exclusions }}
+  {{ joinPath $.chezmoi.homeDir . | quote }}
+{{- end }}
+)
+list_hash={{ .macos_index_exclusions | toJson | sha256sum | quote }}
+
+spotlight_plist=/System/Volumes/Data/.Spotlight-V100/VolumeConfiguration.plist
+tm_plist=/Library/Preferences/com.apple.TimeMachine.plist
+pb=/usr/libexec/PlistBuddy
+stamp="${XDG_STATE_HOME:-$HOME/.local/state}/chezmoi/spotlight-exclusions.sha256"
+
+warn() { printf '경고: %s\n' "$*" >&2; }
+
+# PlistBuddy 배열 출력에서 앞뒤 괄호 줄을 떼어 한 줄에 하나씩 낸다
+plist_array() {
+  local out
+  out=$("$@" 2>/dev/null) || return 0
+  printf '%s\n' "$out" | sed -e '1d' -e '$d' -e 's/^ *//'
+}
+
+in_list() {
+  local needle=$1 list=$2
+  printf '%s\n' "$list" | grep -Fxq -- "$needle" ||
+    printf '%s\n' "$list" | grep -Fxq -- "/System/Volumes/Data$needle"
+}
+
+# 없는 폴더는 isexcluded 가 판단하지 못해서 고정 경로 목록(SkipPaths)을 본다
+timemachine_done() {
+  local p skip
+  skip=$(plist_array "$pb" -c "Print :SkipPaths" "$tm_plist")
+  for p in "${paths[@]}"; do
+    if [ -e "$p" ]; then
+      tmutil isexcluded "$p" 2>/dev/null | grep -q '\[Excluded\]' || return 1
+    else
+      in_list "$p" "$skip" || return 1
+    fi
+  done
+}
+
+get_sudo() {
+  sudo -n true 2>/dev/null && return 0
+  [ -t 0 ] || return 1
+  echo "Spotlight·Time Machine 제외 설정에 관리자 권한이 필요하다."
+  sudo -v -p "%u 암호: "
+}
+
+restart_spotlight() {
+  sudo launchctl kickstart -k system/com.apple.metadata.mds >/dev/null 2>&1 ||
+    sudo killall mds >/dev/null 2>&1 ||
+    warn "Spotlight 를 다시 시작하지 못했다. 재부팅하면 반영된다."
+}
+
+backup_spotlight() {
+  local backup
+  backup="$spotlight_plist.backup-$(date +%Y%m%d-%H%M%S)"
+  sudo cp "$spotlight_plist" "$backup" && echo "  기존 설정 백업: $backup"
+}
+
+spotlight_readable() {
+  sudo "$pb" -c "Print" "$spotlight_plist" >/dev/null 2>&1 && return 0
+  warn "Spotlight 설정 파일을 읽지 못했다. 터미널 앱에 전체 디스크 접근 권한을 주고 다시 apply 해야 한다."
+  warn "시스템 설정 > 개인정보 보호 및 보안 > 전체 디스크 접근 권한"
+  return 1
+}
+
+spotlight_apply() {
+  local list p entry prefix="" changed=0 failed=0
+  spotlight_readable || return 1
+  if ! sudo "$pb" -c "Print :Exclusions" "$spotlight_plist" >/dev/null 2>&1; then
+    sudo "$pb" -c "Add :Exclusions array" "$spotlight_plist" >/dev/null 2>&1 ||
+      { warn "Spotlight 제외 목록을 만들지 못했다."; return 1; }
+  fi
+  list=$(plist_array sudo "$pb" -c "Print :Exclusions" "$spotlight_plist")
+  # 시스템 설정에서 넣은 항목이 데이터 볼륨 경로로 저장돼 있으면 같은 형식을 쓴다
+  if printf '%s\n' "$list" | grep -q '^/System/Volumes/Data/'; then
+    prefix=/System/Volumes/Data
+  fi
+  for p in "${paths[@]}"; do
+    in_list "$p" "$list" && continue
+    [ "$changed" -eq 0 ] && backup_spotlight
+    entry="$prefix$p"
+    if sudo "$pb" -c "Add :Exclusions: string $entry" "$spotlight_plist" >/dev/null 2>&1; then
+      echo "  Spotlight 제외: $p"
+      changed=1
+    else
+      warn "Spotlight 제외 실패: $p"
+      failed=1
+    fi
+  done
+  [ "$changed" -eq 1 ] && restart_spotlight
+  return "$failed"
+}
+
+spotlight_undo() {
+  local idx=() i=0 entry p
+  spotlight_readable || return 0
+  # 뒤 인덱스부터 지워야 앞 인덱스가 밀리지 않는다
+  while IFS= read -r entry; do
+    for p in "${paths[@]}"; do
+      if [ "$entry" = "$p" ] || [ "$entry" = "/System/Volumes/Data$p" ]; then
+        idx=("$i" "${idx[@]+"${idx[@]}"}")
+        break
+      fi
+    done
+    i=$((i + 1))
+  done < <(plist_array sudo "$pb" -c "Print :Exclusions" "$spotlight_plist")
+  [ "${#idx[@]}" -eq 0 ] && return 0
+  backup_spotlight
+  for i in "${idx[@]}"; do
+    sudo "$pb" -c "Delete :Exclusions:$i" "$spotlight_plist" >/dev/null 2>&1 ||
+      warn "Spotlight 항목 삭제 실패: 인덱스 $i"
+  done
+  echo "  Spotlight 제외 ${#idx[@]}개 해제"
+  restart_spotlight
+}
+
+# 고정 경로(-p) 제외는 앱이 폴더를 지웠다 다시 만들어도 유지된다. 실패하면 폴더 자체에 거는 제외로 대신한다
+timemachine_apply() {
+  local p
+  for p in "${paths[@]}"; do
+    if [ -e "$p" ]; then
+      tmutil isexcluded "$p" 2>/dev/null | grep -q '\[Excluded\]' && continue
+      if sudo tmutil addexclusion -p "$p" >/dev/null 2>&1 || tmutil addexclusion "$p" >/dev/null 2>&1; then
+        echo "  Time Machine 제외: $p"
+      else
+        warn "Time Machine 제외 실패: $p"
+      fi
+    elif sudo tmutil addexclusion -p "$p" >/dev/null 2>&1; then
+      echo "  Time Machine 제외(아직 없는 폴더): $p"
+    else
+      warn "Time Machine 제외 실패(아직 없는 폴더): $p"
+    fi
+  done
+}
+
+timemachine_undo() {
+  local p
+  for p in "${paths[@]}"; do
+    sudo tmutil removeexclusion -p "$p" >/dev/null 2>&1 || true
+    if [ -e "$p" ]; then
+      tmutil removeexclusion "$p" >/dev/null 2>&1 || true
+      if tmutil isexcluded "$p" 2>/dev/null | grep -q '\[Excluded\]'; then
+        warn "아직 제외 상태(macOS 기본 제외일 수 있음): $p"
+      fi
+    fi
+  done
+  echo "  Time Machine 제외 해제"
+}
+
+if [ "${1:-}" = "--undo" ]; then
+  get_sudo || { warn "관리자 권한을 얻지 못해 되돌리지 않았다."; exit 0; }
+  spotlight_undo
+  timemachine_undo
+  rm -f "$stamp"
+  exit 0
+fi
+
+spotlight_ok=0
+[ "$(cat "$stamp" 2>/dev/null || true)" = "$list_hash" ] && spotlight_ok=1
+if [ "$spotlight_ok" -eq 1 ] && timemachine_done; then
+  exit 0
+fi
+
+if ! get_sudo; then
+  warn "관리자 권한을 얻지 못해 Spotlight·Time Machine 제외를 건너뛴다. 터미널에서 chezmoi apply 를 다시 실행하면 적용된다."
+  exit 0
+fi
+
+if [ "$spotlight_ok" -eq 0 ] && spotlight_apply; then
+  mkdir -p "$(dirname "$stamp")"
+  printf '%s\n' "$list_hash" >"$stamp"
+fi
+timemachine_apply
+{{ end -}}

@@ -1,0 +1,42 @@
+[user]
+	name = eunsol.chan
+	email = hello@nabi.kim
+	signingkey = ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHSfv6dZ1Kq+QvL7Lo8+CVVtFL5N45IORCUHStcGWlm4
+
+[core]
+	ignorecase = false
+	excludesFile = ~/.gitignore
+
+[tag]
+	forceSignAnnotated = true
+
+[init]
+	defaultBranch = main
+
+[gpg]
+  format = ssh
+
+[gpg "ssh"]
+  program = "/Applications/1Password.app/Contents/MacOS/op-ssh-sign"
+
+
+[commit]
+	gpgsign = true
+
+[push]
+	autoSetupRemote = true
+
+[http]
+	postBuffer = 524288000
+
+[remote]
+	prune = true
+
+[pull]
+	rebase = true
+
+[credential "https://github.com"]
+	helper = !gh auth git-credential
+
+[credential "https://gist.github.com"]
+	helper = !gh auth git-credential

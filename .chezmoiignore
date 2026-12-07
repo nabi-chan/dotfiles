@@ -1,0 +1,12 @@
+<!-- README! -->
+
+README.md
+README.en.md
+AGENTS.md
+CLAUDE.md
+
+Library/Fonts/*.LICENSE
+
+# .chezmoidata/agents/skill.yaml 의 path 로 설치하는 로컬 스킬 원본
+skills
+skills/**

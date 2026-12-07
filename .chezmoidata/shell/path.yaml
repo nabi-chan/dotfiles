@@ -1,0 +1,8 @@
+# 아래에 있을수록 PATH 에서 앞에 온다
+shell_paths:
+  - $PNPM_HOME
+  - $BUN_INSTALL/bin
+  - $HOME/.local/bin
+  - $ANDROID_HOME/tools
+  - $ANDROID_HOME/tools/bin
+  - $ANDROID_HOME/platform-tools

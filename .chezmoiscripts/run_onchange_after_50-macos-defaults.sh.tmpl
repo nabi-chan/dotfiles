@@ -1,0 +1,7 @@
+{{ if eq .chezmoi.os "darwin" -}}
+#!/bin/bash
+set -euo pipefail
+{{ template "defaults-write.tmpl" .macos_defaults }}
+
+killall Dock Finder SystemUIServer
+{{ end -}}

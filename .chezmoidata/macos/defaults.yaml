@@ -1,0 +1,68 @@
+macos_defaults:
+  # 모든 앱에 적용되는 전역 설정
+  NSGlobalDomain:
+    # 맞춤법 자동 수정
+    NSAutomaticSpellingCorrectionEnabled: false
+    # 문장 첫 글자 자동 대문자
+    NSAutomaticCapitalizationEnabled: false
+    # 스페이스 두 번으로 마침표 입력
+    NSAutomaticPeriodSubstitutionEnabled: false
+    # 곧은 따옴표를 둥근 따옴표로 바꾸기
+    NSAutomaticQuoteSubstitutionEnabled: false
+    # 키를 누르고 있을 때 반복 간격(작을수록 빠름). 다시 로그인해야 적용된다
+    KeyRepeat: 2
+    # 반복이 시작되기까지의 지연(작을수록 빠름). 다시 로그인해야 적용된다
+    InitialKeyRepeat: 15
+
+  # Dock
+  com.apple.dock:
+    # Dock 자동 숨기기
+    autohide: true
+    # Dock 아이콘 크기(px)
+    tilesize: 40.0
+    # 최근 사용 순서로 Spaces 자동 재정렬
+    mru-spaces: false
+
+  # Finder
+  com.apple.finder:
+    # 새 Finder 창 위치(PfHm = 홈 폴더)
+    NewWindowTarget: PfHm
+    # 이름순 정렬에서 폴더를 먼저 표시
+    _FXSortFoldersFirst: true
+    # 아래쪽 경로 막대 표시
+    ShowPathbar: true
+    # 아래쪽 상태 막대 표시
+    ShowStatusBar: true
+    # 기본 보기 방식(Nlsv = 목록)
+    FXPreferredViewStyle: Nlsv
+    # 검색 범위(SCcf = 현재 폴더)
+    FXDefaultSearchScope: SCcf
+    # 확장자 변경 경고
+    FXEnableExtensionChangeWarning: false
+
+  # Finder 가 폴더에 메타데이터 파일을 쓰는 방식
+  com.apple.desktopservices:
+    # 네트워크 드라이브에 .DS_Store 만들지 않기
+    DSDontWriteNetworkStores: true
+    # USB 드라이브에 .DS_Store 만들지 않기
+    DSDontWriteUSBStores: true
+
+  # 메뉴바 시계
+  com.apple.menuextra.clock:
+    # 메뉴바 시계에 초 표시
+    ShowSeconds: true
+
+  # 데스크톱과 스테이지 매니저
+  com.apple.WindowManager:
+    # 배경화면을 클릭하면 창을 치우고 데스크톱 보기
+    EnableStandardClickToShowDesktop: false
+
+  # 내장 트랙패드
+  com.apple.AppleMultitouchTrackpad:
+    # 세 손가락으로 끌기
+    TrackpadThreeFingerDrag: false
+
+  # 블루투스 트랙패드(Magic Trackpad)
+  com.apple.driver.AppleBluetoothMultitouch.trackpad:
+    # 세 손가락으로 끌기
+    TrackpadThreeFingerDrag: false

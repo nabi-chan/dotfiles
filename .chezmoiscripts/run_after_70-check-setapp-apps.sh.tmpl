@@ -1,0 +1,9 @@
+{{ if eq .chezmoi.os "darwin" -}}
+#!/bin/bash
+set -euo pipefail
+
+# Setapp 은 CLI 가 없어서 설치는 Setapp 앱에서 직접 해야 한다
+{{ range .setapp_apps -}}
+[ -d {{ printf "/Applications/Setapp/%s.app" .name | squote }} ] || echo "Setapp 에서 설치 필요: {{ .name }}"
+{{ end -}}
+{{ end -}}

@@ -1,0 +1,13 @@
+# 계속 다시 쓰이는데 검색하거나 복원할 일이 없어서, 색인·백업에 드는 CPU·배터리·SSD 쓰기만 늘린다
+macos_index_exclusions:
+  - Library/Caches
+  - Library/pnpm
+  - Library/Application Support/Claude
+  - Library/Application Support/Codex
+  - Library/Application Support/Cursor
+  - Library/Application Support/Antigravity
+  - .claude
+  - .codex
+  - .cursor
+  - .gemini
+  - .grok

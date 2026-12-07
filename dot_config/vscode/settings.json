@@ -1,0 +1,12 @@
+{
+  "chat.agent.enabled": false,
+  "chat.disableAIFeatures": true,
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "editor.fontFamily": "JetBrainsMono Hangul Nerd Font, monospace",
+  "editor.formatOnPaste": true,
+  "editor.formatOnSave": true,
+  "editor.tabSize": 2,
+  "explorer.confirmDelete": false,
+  "workbench.colorTheme": "Fluent OLED",
+  "workbench.iconTheme": "material-icon-theme"
+}
