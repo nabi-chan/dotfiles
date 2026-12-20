@@ -15,7 +15,7 @@
           "reasoning": true,
           "compat": { "thinkingFormat": "qwen-chat-template" },
           "contextWindow": 1048576,
-          "maxTokens": 32768,
+          "maxTokens": 262144,
           "cost": { "input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0 }
         },
         {
@@ -26,7 +26,7 @@
           "thinkingLevelMap": { "xhigh": "xhigh" },
           "compat": { "thinkingFormat": "openai", "supportsReasoningEffort": true },
           "contextWindow": 1048576,
-          "maxTokens": 32768,
+          "maxTokens": 262144,
           "cost": { "input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0 }
         }
       ]
