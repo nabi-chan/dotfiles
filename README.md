@@ -69,6 +69,7 @@ sh -c "$(curl -fsLS get.chezmoi.io/lb)" -- init --apply nabi-chan/dotfiles
 | 전역 규칙 | [`dot_config/agent/AGENTS.md`](dot_config/agent/AGENTS.md) | `~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md`, `~/.pi/agent/AGENTS.md`가 모두 이 파일을 가리키는 심볼릭 링크다 |
 | 스킬 | [`agents/skill.yaml`](.chezmoidata/agents/skill.yaml) | anthropics/skills(frontend-design), mjmirza/app-store-compliance, morluto/rea, nextlevelbuilder/ui-ux-pro-max-skill, obra/superpowers, phuryn/pm-skills, stablyai/orca, uxjoseph/supanova-design-skill, vercel-labs/agent-desktop(agent-desktop, agent-desktop-macos), vercel-labs/skills(find-skills) |
 | MCP | [`agents/mcp.yaml`](.chezmoidata/agents/mcp.yaml) | 고양이집 포탈, 법제처 국가법령정보 |
+| pi 모델 | [`dot_pi/agent/models.json`](dot_pi/agent/models.json) | Mac Studio oMLX(`nabi-macstudio:8000`) 공급자. 키는 `~/.zshrc.local`의 `OMLX_API_KEY`에서 읽는다 |
 | 작업 폴더 규칙 | [`workspaces/`](workspaces) | `cat-house`, `personal` |
 
 </details>

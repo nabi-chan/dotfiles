@@ -69,6 +69,7 @@ Source: [`dot_homebrew/Brewfile`](dot_homebrew/Brewfile). Removing a package fro
 | Global rules | [`dot_config/agent/AGENTS.md`](dot_config/agent/AGENTS.md) | `~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md` and `~/.pi/agent/AGENTS.md` are all symlinks to this file |
 | Skills | [`agents/skill.yaml`](.chezmoidata/agents/skill.yaml) | anthropics/skills (frontend-design), mjmirza/app-store-compliance, morluto/rea, nextlevelbuilder/ui-ux-pro-max-skill, obra/superpowers, phuryn/pm-skills, stablyai/orca, uxjoseph/supanova-design-skill, vercel-labs/agent-desktop (agent-desktop, agent-desktop-macos), vercel-labs/skills (find-skills) |
 | MCP | [`agents/mcp.yaml`](.chezmoidata/agents/mcp.yaml) | Cat House portal, Korean national law information (Ministry of Government Legislation) |
+| pi models | [`dot_pi/agent/models.json`](dot_pi/agent/models.json) | Mac Studio oMLX (`nabi-macstudio:8000`) provider. The key is read from `OMLX_API_KEY` in `~/.zshrc.local` |
 | Workspace rules | [`workspaces/`](workspaces) | `cat-house`, `personal` |
 
 </details>
