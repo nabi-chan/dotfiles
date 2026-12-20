@@ -12,6 +12,8 @@
           "id": "Qwen4-35B-A3B-Uncensored-KoCocoa-oQ4e-mtp",
           "name": "Qwen4 35B A3B KoCocoa (oMLX)",
           "input": ["text", "image"],
+          "reasoning": true,
+          "compat": { "thinkingFormat": "qwen-chat-template" },
           "contextWindow": 262144,
           "maxTokens": 32768,
           "cost": { "input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0 }
