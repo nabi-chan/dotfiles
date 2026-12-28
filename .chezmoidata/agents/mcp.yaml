@@ -6,3 +6,7 @@ mcp_servers:
   # 법제처 국가법령정보 원격 MCP
   law-mcp:
     url: https://www.law.go.kr/lawmcp
+
+  # 고양이집 금융 원격 MCP
+  finance-mcp:
+    url: https://finance-mcp.cat-hou.se/mcp
