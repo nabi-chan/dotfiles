@@ -19,13 +19,13 @@
           "cost": { "input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0 }
         },
         {
-          "id": "Muse-Glimmer-1.5-30B-Uncensored-oQ4e",
+          "id": "Muse-Glimmer-1.5-oQ5e",
           "name": "Muse Glimmer 1.5 30B (oMLX)",
           "input": ["text", "image"],
           "reasoning": true,
           "thinkingLevelMap": { "xhigh": "xhigh" },
           "compat": { "thinkingFormat": "openai", "supportsReasoningEffort": true },
-          "contextWindow": 1048576,
+          "contextWindow": 524288,
           "maxTokens": 262144,
           "cost": { "input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0 }
         }
