@@ -40,7 +40,7 @@ Source: [`dot_homebrew/Brewfile`](dot_homebrew/Brewfile). Removing a package fro
 | Kind | Packages |
 |---|---|
 | formula | bat, chezmoi, doggo, eza, fd, gh, just, lazygit, mas, mise, mole, pi-coding-agent, ripgrep, starship, uv, yq, zplug |
-| cask | 1Password, Antigravity CLI, Claude, Claude Code, Codex, CodexBar, SUIT and SUITE fonts, Google Chrome, Google Drive, Hancom Word, Orca, PDFCraft, rex, Setapp, Slack, Tailscale, UTM, Visual Studio Code, Windows App, Xcodes |
+| cask | 1Password, Antigravity CLI, Claude, Claude Code, Codex, CodexBar, Figma, SUIT and SUITE fonts, Google Chrome, Google Drive, Hancom Word, Orca, PDFCraft, rex, Setapp, Slack, Tailscale, UTM, Visual Studio Code, Windows App, Xcodes |
 | App Store | 1Password for Safari, Keynote, Magnet, Microsoft Excel, PowerPoint and Word, Numbers, Pages, Refined GitHub, RunCatNeo, TestFlight, Bandizip, Unicorn, KakaoTalk |
 | VS Code extensions | Prettier, chezmoi, Fluent OLED, JetBrains Keybindings, Makefile Tools, Material Icon Theme |
 | uv tool | claude-swap |
