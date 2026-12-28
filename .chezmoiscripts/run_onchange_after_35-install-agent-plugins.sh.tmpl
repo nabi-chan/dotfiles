@@ -1,0 +1,37 @@
+{{ if eq .chezmoi.os "darwin" -}}
+#!/bin/bash
+set -euo pipefail
+
+# 이미 설치된 플러그인은 건드리지 않아서 직접 끈 상태가 유지된다.
+# yaml 에서 뺀 플러그인은 자동으로 지우지 않는다.
+
+eval "$(/opt/homebrew/bin/brew shellenv)"
+
+claude_installed() {
+  jq -e --arg id "$1" '.plugins | has($id)' \
+    "$HOME/.claude/plugins/installed_plugins.json" >/dev/null 2>&1
+}
+
+codex_installed() {
+  # codex plugin list 는 응답하지 않을 때가 있어서 설정 파일을 본다
+  grep -qF "[plugins.\"$1\"]" "$HOME/.codex/config.toml" 2>/dev/null
+}
+
+install_plugin() {
+  local id=$1 source=$2
+
+  if ! claude_installed "$id"; then
+    claude plugin marketplace add "$source" </dev/null
+    claude plugin install "$id" --scope user </dev/null
+  fi
+
+  if ! codex_installed "$id"; then
+    codex plugin marketplace add "$source" </dev/null
+    codex plugin add "$id" </dev/null
+  fi
+}
+
+{{ range .agent_plugins -}}
+install_plugin {{ printf "%s@%s" .name .marketplace | quote }} {{ .source | quote }}
+{{ end -}}
+{{ end -}}

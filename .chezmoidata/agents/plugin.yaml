@@ -1,0 +1,6 @@
+agent_plugins:
+  # App Store·Google Play 제출 전 심사 거절 사유를 점검하는 플러그인.
+  # 스킬이 저장소의 scripts/·data/ 등을 불러서 SKILL.md 만 복사하는 skills CLI 로는 동작하지 않는다
+  - name: app-store-compliance
+    marketplace: app-store-compliance-marketplace
+    source: mjmirza/app-store-compliance

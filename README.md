@@ -22,6 +22,7 @@ sh -c "$(curl -fsLS get.chezmoi.io/lb)" -- init --apply nabi-chan/dotfiles
 | [`10-brew-bundle`](.chezmoiscripts/run_onchange_after_10-brew-bundle.sh.tmpl) | Brewfile 패키지 설치(이미 깔린 건 업그레이드하지 않음) |
 | [`20-mise-install`](.chezmoiscripts/run_onchange_after_20-mise-install.sh.tmpl) | mise로 언어 런타임과 패키지 매니저 설치 |
 | [`30-install-agent-skills`](.chezmoiscripts/run_onchange_after_30-install-agent-skills.sh.tmpl) | 에이전트 스킬 설치, 목록에 없는 스킬은 삭제 |
+| [`35-install-agent-plugins`](.chezmoiscripts/run_onchange_after_35-install-agent-plugins.sh.tmpl) | Claude Code·Codex에 플러그인 설치(이미 깔린 건 건드리지 않음) |
 | [`40-apply-agent-mcp`](.chezmoiscripts/run_onchange_after_40-apply-agent-mcp.sh.tmpl) | Claude Code·Codex에 MCP 서버 등록 |
 | [`50-macos-defaults`](.chezmoiscripts/run_onchange_after_50-macos-defaults.sh.tmpl) | macOS 설정을 쓰고 Dock·Finder·메뉴바 재시작 |
 | [`55-exclude-from-spotlight-timemachine`](.chezmoiscripts/run_after_55-exclude-from-spotlight-timemachine.sh.tmpl) | AI 도구·캐시 폴더를 Spotlight·Time Machine에서 제외(매번 돌지만 이미 적용돼 있으면 sudo를 묻지 않음) |
@@ -67,7 +68,8 @@ sh -c "$(curl -fsLS get.chezmoi.io/lb)" -- init --apply nabi-chan/dotfiles
 | 항목 | 원본 | 내용 |
 |---|---|---|
 | 전역 규칙 | [`dot_config/agent/AGENTS.md`](dot_config/agent/AGENTS.md) | `~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md`, `~/.pi/agent/AGENTS.md`가 모두 이 파일을 가리키는 심볼릭 링크다 |
-| 스킬 | [`agents/skill.yaml`](.chezmoidata/agents/skill.yaml) | anthropics/skills(frontend-design), mjmirza/app-store-compliance, morluto/rea, nextlevelbuilder/ui-ux-pro-max-skill, obra/superpowers, phuryn/pm-skills, stablyai/orca, uxjoseph/supanova-design-skill, vercel-labs/agent-desktop(agent-desktop, agent-desktop-macos), vercel-labs/skills(find-skills) |
+| 스킬 | [`agents/skill.yaml`](.chezmoidata/agents/skill.yaml) | anthropics/skills(frontend-design), morluto/rea, nextlevelbuilder/ui-ux-pro-max-skill, obra/superpowers, phuryn/pm-skills, stablyai/orca, uxjoseph/supanova-design-skill, vercel-labs/agent-desktop(agent-desktop, agent-desktop-macos), vercel-labs/skills(find-skills) |
+| 플러그인 | [`agents/plugin.yaml`](.chezmoidata/agents/plugin.yaml) | mjmirza/app-store-compliance(Claude Code, Codex) |
 | MCP | [`agents/mcp.yaml`](.chezmoidata/agents/mcp.yaml) | 고양이집 포탈, 법제처 국가법령정보 |
 | pi 모델 | [`dot_pi/agent/models.json`](dot_pi/agent/models.json) | Mac Studio oMLX(`nabi-macstudio:8000`) 공급자. 키는 `~/.zshrc.local`의 `OMLX_API_KEY`에서 읽는다 |
 | 작업 폴더 규칙 | [`workspaces/`](workspaces) | `cat-house`, `personal` |

@@ -22,6 +22,7 @@ sh -c "$(curl -fsLS get.chezmoi.io/lb)" -- init --apply nabi-chan/dotfiles
 | [`10-brew-bundle`](.chezmoiscripts/run_onchange_after_10-brew-bundle.sh.tmpl) | Installs Brewfile packages (installed ones are not upgraded) |
 | [`20-mise-install`](.chezmoiscripts/run_onchange_after_20-mise-install.sh.tmpl) | Installs language runtimes and package managers with mise |
 | [`30-install-agent-skills`](.chezmoiscripts/run_onchange_after_30-install-agent-skills.sh.tmpl) | Installs agent skills and removes skills not on the list |
+| [`35-install-agent-plugins`](.chezmoiscripts/run_onchange_after_35-install-agent-plugins.sh.tmpl) | Installs plugins in Claude Code and Codex (installed ones are left alone) |
 | [`40-apply-agent-mcp`](.chezmoiscripts/run_onchange_after_40-apply-agent-mcp.sh.tmpl) | Registers MCP servers in Claude Code and Codex |
 | [`50-macos-defaults`](.chezmoiscripts/run_onchange_after_50-macos-defaults.sh.tmpl) | Writes macOS settings, then restarts Dock, Finder and the menu bar |
 | [`55-exclude-from-spotlight-timemachine`](.chezmoiscripts/run_after_55-exclude-from-spotlight-timemachine.sh.tmpl) | Excludes AI tool and cache folders from Spotlight and Time Machine (runs every time, but skips sudo when already applied) |
@@ -67,7 +68,8 @@ Source: [`dot_homebrew/Brewfile`](dot_homebrew/Brewfile). Removing a package fro
 | Item | Source | Details |
 |---|---|---|
 | Global rules | [`dot_config/agent/AGENTS.md`](dot_config/agent/AGENTS.md) | `~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md` and `~/.pi/agent/AGENTS.md` are all symlinks to this file |
-| Skills | [`agents/skill.yaml`](.chezmoidata/agents/skill.yaml) | anthropics/skills (frontend-design), mjmirza/app-store-compliance, morluto/rea, nextlevelbuilder/ui-ux-pro-max-skill, obra/superpowers, phuryn/pm-skills, stablyai/orca, uxjoseph/supanova-design-skill, vercel-labs/agent-desktop (agent-desktop, agent-desktop-macos), vercel-labs/skills (find-skills) |
+| Skills | [`agents/skill.yaml`](.chezmoidata/agents/skill.yaml) | anthropics/skills (frontend-design), morluto/rea, nextlevelbuilder/ui-ux-pro-max-skill, obra/superpowers, phuryn/pm-skills, stablyai/orca, uxjoseph/supanova-design-skill, vercel-labs/agent-desktop (agent-desktop, agent-desktop-macos), vercel-labs/skills (find-skills) |
+| Plugins | [`agents/plugin.yaml`](.chezmoidata/agents/plugin.yaml) | mjmirza/app-store-compliance (Claude Code, Codex) |
 | MCP | [`agents/mcp.yaml`](.chezmoidata/agents/mcp.yaml) | Cat House portal, Korean national law information (Ministry of Government Legislation) |
 | pi models | [`dot_pi/agent/models.json`](dot_pi/agent/models.json) | Mac Studio oMLX (`nabi-macstudio:8000`) provider. The key is read from `OMLX_API_KEY` in `~/.zshrc.local` |
 | Workspace rules | [`workspaces/`](workspaces) | `cat-house`, `personal` |

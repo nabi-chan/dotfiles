@@ -6,9 +6,6 @@ skill_sources:
     skills:
       - frontend-design
 
-  # App Store·Google Play 제출 전 심사 거절 사유를 점검하는 스킬
-  - source: mjmirza/app-store-compliance
-
   # 앱 동작부터 네이티브 바이너리까지 리버스 엔지니어링하는 스킬
   - source: morluto/rea
 
