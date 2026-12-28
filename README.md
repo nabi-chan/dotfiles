@@ -40,7 +40,7 @@ sh -c "$(curl -fsLS get.chezmoi.io/lb)" -- init --apply nabi-chan/dotfiles
 | 종류 | 패키지 |
 |---|---|
 | formula | bat, chezmoi, doggo, eza, fd, gh, just, lazygit, mas, mise, mole, pi-coding-agent, ripgrep, starship, uv, yq, zplug |
-| cask | 1Password, Claude, Claude Code, Codex, CodexBar, SUIT·SUITE 폰트, Google Chrome, Google Drive, Hancom Word, Orca, PDFCraft, rex, Setapp, Slack, Tailscale, UTM, Visual Studio Code, Windows App, Xcodes |
+| cask | 1Password, Antigravity CLI, Claude, Claude Code, Codex, CodexBar, SUIT·SUITE 폰트, Google Chrome, Google Drive, Hancom Word, Orca, PDFCraft, rex, Setapp, Slack, Tailscale, UTM, Visual Studio Code, Windows App, Xcodes |
 | App Store | 1Password for Safari, Keynote, Magnet, Microsoft Excel·PowerPoint·Word, Numbers, Pages, Refined GitHub, RunCatNeo, TestFlight, 반디집, 유니콘, 카카오톡 |
 | VS Code 확장 | Prettier, chezmoi, Fluent OLED, JetBrains Keybindings, Makefile Tools, Material Icon Theme |
 | uv tool | claude-swap |

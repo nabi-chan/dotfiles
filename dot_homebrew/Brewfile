@@ -22,6 +22,7 @@ brew "zplug"
 
 # casks
 cask "1password"
+cask "antigravity-cli"
 cask "claude"
 cask "claude-code@latest"
 cask "codex"
