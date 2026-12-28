@@ -52,7 +52,7 @@ Source: [`dot_homebrew/Brewfile`](dot_homebrew/Brewfile). Removing a package fro
 
 | Item | Source | Details |
 |---|---|---|
-| Environment variables | [`shell/env.yaml`](.chezmoidata/shell/env.yaml) | `BUN_INSTALL`, `PNPM_HOME`, `ANDROID_HOME`, `ZPLUG_HOME`, dotenv (loads `.env.local` without prompting), `HOMEBREW_NO_ENV_HINTS`, `SSH_AUTH_SOCK` (1Password). Exported from `~/.zprofile` |
+| Environment variables | [`shell/env.yaml`](.chezmoidata/shell/env.yaml) | `BUN_INSTALL`, `PNPM_HOME`, `ANDROID_HOME`, `ZPLUG_HOME`, dotenv (loads `.env.local` without prompting), `HOMEBREW_NO_ENV_HINTS`, `SSH_AUTH_SOCK` (Bitwarden). Exported from `~/.zprofile` |
 | PATH | [`shell/path.yaml`](.chezmoidata/shell/path.yaml) | pnpm, bun, `~/.local/bin`, Android SDK (tools, platform-tools). Prepended to PATH in `~/.zprofile` |
 | `~/.zprofile` | [`dot_zprofile.tmpl`](dot_zprofile.tmpl) | Homebrew environment and the variables and PATH above |
 | `~/.zshrc` | [`dot_zshrc.tmpl`](dot_zshrc.tmpl) | starship prompt, zplug plugins (gh, git, mise, dotenv, completion, autosuggestions, syntax highlighting, history substring search), `~/.zshrc.local` |
@@ -115,9 +115,9 @@ Source: [`.chezmoidata/apps/`](.chezmoidata/apps)
 
 | Item | Source | Details |
 |---|---|---|
-| git | [`dot_gitconfig`](dot_gitconfig) | user info, commit and tag signing with a 1Password SSH key, default branch `main`, set upstream automatically on first push, global gitignore |
-| ssh | [`dot_ssh/config`](dot_ssh/config) | uses the 1Password SSH agent, loads `~/.ssh/config.local` |
-| 1Password | [`dot_config/1Password/ssh/agent.toml`](dot_config/1Password/ssh/agent.toml), [`dot_1password/symlink_agent.sock.tmpl`](dot_1password/symlink_agent.sock.tmpl) | accounts the SSH agent uses, agent socket linked at `~/.1password/agent.sock` |
+| git | [`dot_gitconfig`](dot_gitconfig), [`dot_config/git/executable_ssh-sign`](dot_config/git/executable_ssh-sign) | user info, commit and tag signing with a Bitwarden SSH key, default branch `main`, set upstream automatically on first push, global gitignore |
+| ssh | [`dot_ssh/config`](dot_ssh/config) | uses the Bitwarden SSH agent, loads `~/.ssh/config.local` |
+| 1Password | [`dot_config/1Password/ssh/agent.toml`](dot_config/1Password/ssh/agent.toml), [`dot_1password/symlink_agent.sock.tmpl`](dot_1password/symlink_agent.sock.tmpl) | kept for switching back to 1Password: accounts the SSH agent uses, agent socket linked at `~/.1password/agent.sock` |
 | gh | [`dot_config/private_gh/private_config.yml`](dot_config/private_gh/private_config.yml) | https as the git protocol, alias `co`=pr checkout |
 | mise | [`dot_config/mise/config.toml`](dot_config/mise/config.toml) | node, java, python, bun, yarn and pnpm versions |
 | VS Code | [`dot_config/vscode/settings.json`](dot_config/vscode/settings.json) | format with Prettier on save, 2-space tabs, Fluent OLED theme, AI features off |

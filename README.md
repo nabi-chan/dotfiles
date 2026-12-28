@@ -52,7 +52,7 @@ sh -c "$(curl -fsLS get.chezmoi.io/lb)" -- init --apply nabi-chan/dotfiles
 
 | 항목 | 원본 | 내용 |
 |---|---|---|
-| 환경 변수 | [`shell/env.yaml`](.chezmoidata/shell/env.yaml) | `BUN_INSTALL`, `PNPM_HOME`, `ANDROID_HOME`, `ZPLUG_HOME`, dotenv(`.env.local`을 묻지 않고 읽음), `HOMEBREW_NO_ENV_HINTS`, `SSH_AUTH_SOCK`(1Password). `~/.zprofile`에서 내보낸다 |
+| 환경 변수 | [`shell/env.yaml`](.chezmoidata/shell/env.yaml) | `BUN_INSTALL`, `PNPM_HOME`, `ANDROID_HOME`, `ZPLUG_HOME`, dotenv(`.env.local`을 묻지 않고 읽음), `HOMEBREW_NO_ENV_HINTS`, `SSH_AUTH_SOCK`(Bitwarden). `~/.zprofile`에서 내보낸다 |
 | PATH | [`shell/path.yaml`](.chezmoidata/shell/path.yaml) | pnpm, bun, `~/.local/bin`, Android SDK(tools, platform-tools). `~/.zprofile`에서 PATH 앞에 붙인다 |
 | `~/.zprofile` | [`dot_zprofile.tmpl`](dot_zprofile.tmpl) | Homebrew 환경과 위의 환경 변수·PATH |
 | `~/.zshrc` | [`dot_zshrc.tmpl`](dot_zshrc.tmpl) | starship 프롬프트, zplug 플러그인(gh, git, mise, dotenv, 자동 완성, 자동 제안, 문법 강조, 히스토리 검색), `~/.zshrc.local` |
@@ -115,9 +115,9 @@ sh -c "$(curl -fsLS get.chezmoi.io/lb)" -- init --apply nabi-chan/dotfiles
 
 | 항목 | 원본 | 내용 |
 |---|---|---|
-| git | [`dot_gitconfig`](dot_gitconfig) | 사용자 정보, 1Password SSH 키로 커밋·태그 서명, 기본 브랜치 `main`, 첫 push 때 원격 브랜치 자동 연결, 전역 gitignore |
-| ssh | [`dot_ssh/config`](dot_ssh/config) | 1Password SSH 에이전트 사용, `~/.ssh/config.local` 불러오기 |
-| 1Password | [`dot_config/1Password/ssh/agent.toml`](dot_config/1Password/ssh/agent.toml), [`dot_1password/symlink_agent.sock.tmpl`](dot_1password/symlink_agent.sock.tmpl) | SSH 에이전트가 쓸 계정, 에이전트 소켓을 `~/.1password/agent.sock`으로 연결 |
+| git | [`dot_gitconfig`](dot_gitconfig), [`dot_config/git/executable_ssh-sign`](dot_config/git/executable_ssh-sign) | 사용자 정보, Bitwarden SSH 키로 커밋·태그 서명, 기본 브랜치 `main`, 첫 push 때 원격 브랜치 자동 연결, 전역 gitignore |
+| ssh | [`dot_ssh/config`](dot_ssh/config) | Bitwarden SSH 에이전트 사용, `~/.ssh/config.local` 불러오기 |
+| 1Password | [`dot_config/1Password/ssh/agent.toml`](dot_config/1Password/ssh/agent.toml), [`dot_1password/symlink_agent.sock.tmpl`](dot_1password/symlink_agent.sock.tmpl) | 1Password로 되돌릴 때 쓰는 설정. SSH 에이전트가 쓸 계정, 에이전트 소켓을 `~/.1password/agent.sock`으로 연결 |
 | gh | [`dot_config/private_gh/private_config.yml`](dot_config/private_gh/private_config.yml) | git 프로토콜은 https, alias `co`=pr checkout |
 | mise | [`dot_config/mise/config.toml`](dot_config/mise/config.toml) | node, java, python, bun, yarn, pnpm 버전 |
 | VS Code | [`dot_config/vscode/settings.json`](dot_config/vscode/settings.json) | 저장할 때 Prettier로 포맷, 탭 2칸, Fluent OLED 테마, AI 기능 끄기 |

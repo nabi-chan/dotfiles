@@ -1,0 +1,3 @@
+#!/bin/sh
+# 셸을 거치지 않고 커밋하는 앱은 SSH_AUTH_SOCK이 macOS 기본 에이전트라서, 서명할 때 Bitwarden 에이전트를 직접 지정한다.
+SSH_AUTH_SOCK="$HOME/.bitwarden-ssh-agent.sock" exec /usr/bin/ssh-keygen "$@"
