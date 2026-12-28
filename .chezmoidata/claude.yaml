@@ -18,6 +18,8 @@ claude_settings:
     github@claude-plugins-official: true
     jdtls-lsp@claude-plugins-official: true
     kotlin-lsp@claude-plugins-official: true
+    # App Store·Google Play 심사 점검. 스킬이 저장소의 스크립트·자료를 불러서 skills CLI 대신 플러그인으로 설치
+    app-store-compliance@app-store-compliance-marketplace: true
   extraKnownMarketplaces:
     openai-codex:
       source:
@@ -27,6 +29,10 @@ claude_settings:
       source:
         source: github
         repo: phuryn/pm-skills
+    app-store-compliance-marketplace:
+      source:
+        source: github
+        repo: mjmirza/app-store-compliance
   language: 한국어
   effortLevel: xhigh
   ultracode: false

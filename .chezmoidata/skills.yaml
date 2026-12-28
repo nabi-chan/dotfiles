@@ -1,4 +1,4 @@
-skills_cli_version: 1.7.0
+skills_cli_version: 1.10.1
 
 skill_sources:
   - source: stablyai/orca
@@ -14,11 +14,11 @@ skill_sources:
     agents: [claude-code, universal]
 
   - source: nextlevelbuilder/ui-ux-pro-max-skill
-    skills: [ui-ux-pro-max]
+    skills: ["*"]
     agents: [claude-code, universal]
 
   - source: morluto/rea
-    skills: [reverse-engineer-anything]
+    skills: ["*"]
     agents: [claude-code, universal]
 
   - source: chrisryugj/korean-law-mcp
@@ -26,7 +26,7 @@ skill_sources:
     agents: [claude-code, universal]
 
   - source: vercel-labs/agent-desktop
-    skills: [agent-desktop]
+    skills: [agent-desktop, agent-desktop-macos]
     agents: [claude-code, universal]
 
   - source: obra/superpowers
@@ -42,26 +42,5 @@ skill_sources:
     agents: [universal]
 
   - source: phuryn/pm-skills
-    skills:
-      - brainstorm-okrs
-      - create-prd
-      - dummy-dataset
-      - job-stories
-      - outcome-roadmap
-      - pre-mortem
-      - prioritization-frameworks
-      - release-notes
-      - retro
-      - sprint-plan
-      - stakeholder-map
-      - strategy-red-team
-      - summarize-meeting
-      - test-scenarios
-      - user-stories
-      - wwas
-      - marketing-ideas
-      - north-star-metric
-      - positioning-ideas
-      - product-name
-      - value-prop-statements
+    skills: ["*"]
     agents: [universal]
