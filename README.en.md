@@ -19,6 +19,7 @@ sh -c "$(curl -fsLS get.chezmoi.io/lb)" -- init --apply nabi-chan/dotfiles
 |---|---|
 | [`00-install-homebrew`](.chezmoiscripts/run_once_before_00-install-homebrew.sh.tmpl) | Installs Homebrew if it is missing |
 | [`01-enable-touch-id-sudo`](.chezmoiscripts/run_once_before_01-enable-touch-id-sudo.sh.tmpl) | Adds Touch ID authentication to `/etc/pam.d/sudo_local` |
+| [`02-install-rosetta`](.chezmoiscripts/run_once_before_02-install-rosetta.sh.tmpl) | Installs Rosetta 2 if it is missing (for Intel-only apps) |
 | [`10-brew-bundle`](.chezmoiscripts/run_onchange_after_10-brew-bundle.sh.tmpl) | Installs Brewfile packages (installed ones are not upgraded) |
 | [`20-mise-install`](.chezmoiscripts/run_onchange_after_20-mise-install.sh.tmpl) | Installs language runtimes and package managers with mise |
 | [`30-install-agent-skills`](.chezmoiscripts/run_onchange_after_30-install-agent-skills.sh.tmpl) | Installs agent skills and removes skills not on the list |

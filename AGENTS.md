@@ -6,7 +6,7 @@
 
 - 설정 값은 `.chezmoidata/<영역>/*.yaml` 에 두고 템플릿과 스크립트는 데이터만 읽게 한다. 데이터 구조를 바꾸면 아래 `.chezmoidata` 구조를, 스크립트나 관리하는 설정을 바꾸면 `README.md` 와 `README.en.md` 의 해당 부분(적용 방법, 스크립트 순서, 적용된 설정)을 같이 고친다
 - 폰트는 Homebrew cask 가 있으면 Brewfile 에, 없으면 `Library/Fonts/` 에 폰트 파일을 바로 두고 라이선스는 `<폰트>.LICENSE` 로 둔다(`.chezmoiignore` 로 배포 제외)
-- 스크립트 번호: `00`·`01` 최초 1회 준비(Homebrew, Touch ID sudo), `10` brew bundle, `20` mise 도구, `30` 스킬, `35` 플러그인, `40` MCP, `50` macOS defaults, `55` Spotlight·Time Machine 제외, `60` 앱 defaults, `70` Setapp 점검
+- 스크립트 번호: `00`·`01`·`02` 최초 1회 준비(Homebrew, Touch ID sudo, Rosetta), `10` brew bundle, `20` mise 도구, `30` 스킬, `35` 플러그인, `40` MCP, `50` macOS defaults, `55` Spotlight·Time Machine 제외, `60` 앱 defaults, `70` Setapp 점검
 - 정해진 동기화 정책
   - 스킬: yaml 과 엄격히 일치시킨다(목록 밖 전역 스킬 삭제)
   - Homebrew: 설치만 하고 Brewfile 에서 뺀 패키지는 지우지 않는다

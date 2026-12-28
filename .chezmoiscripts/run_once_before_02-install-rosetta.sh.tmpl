@@ -1,0 +1,9 @@
+{{ if and (eq .chezmoi.os "darwin") (eq .chezmoi.arch "arm64") -}}
+#!/bin/bash
+set -euo pipefail
+
+# 인텔 전용 앱을 실행하려면 필요하다
+if ! arch -x86_64 /usr/bin/true 2>/dev/null; then
+  softwareupdate --install-rosetta --agree-to-license
+fi
+{{ end -}}

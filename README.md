@@ -19,6 +19,7 @@ sh -c "$(curl -fsLS get.chezmoi.io/lb)" -- init --apply nabi-chan/dotfiles
 |---|---|
 | [`00-install-homebrew`](.chezmoiscripts/run_once_before_00-install-homebrew.sh.tmpl) | Homebrew가 없으면 설치 |
 | [`01-enable-touch-id-sudo`](.chezmoiscripts/run_once_before_01-enable-touch-id-sudo.sh.tmpl) | `/etc/pam.d/sudo_local`에 Touch ID 인증 추가 |
+| [`02-install-rosetta`](.chezmoiscripts/run_once_before_02-install-rosetta.sh.tmpl) | Rosetta 2가 없으면 설치(인텔 전용 앱 실행용) |
 | [`10-brew-bundle`](.chezmoiscripts/run_onchange_after_10-brew-bundle.sh.tmpl) | Brewfile 패키지 설치(이미 깔린 건 업그레이드하지 않음) |
 | [`20-mise-install`](.chezmoiscripts/run_onchange_after_20-mise-install.sh.tmpl) | mise로 언어 런타임과 패키지 매니저 설치 |
 | [`30-install-agent-skills`](.chezmoiscripts/run_onchange_after_30-install-agent-skills.sh.tmpl) | 에이전트 스킬 설치, 목록에 없는 스킬은 삭제 |
